@@ -53,7 +53,7 @@ function ContactForm() {
         <input className={inputClasses} id="contact-email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="Email *" autoComplete="email" required maxLength={254} />
         <label className="sr-only" htmlFor="contact-message">Mensagem obrigatória</label>
         <textarea className={`${inputClasses} min-h-[130px] resize-y`} id="contact-message" name="mensagem" value={form.mensagem} onChange={handleChange} placeholder="Mensagem *" required maxLength={5000} />
-        <Button type="submit" className="mt-1 min-h-11! w-full min-w-0! gap-2 rounded-lg! bg-title! text-xs! text-background! shadow-[0_0_20px_rgba(9,191,241,0.25)]" disabled={submitting}>
+        <Button type="submit" className="mt-1 min-h-11! w-full min-w-0! gap-2 rounded-lg! bg-title! text-sm! text-background! shadow-[0_0_20px_rgba(9,191,241,0.25)]" disabled={submitting}>
           <Send className="size-4" aria-hidden="true" />
           {submitting ? 'Enviando...' : 'Enviar mensagem'}
         </Button>

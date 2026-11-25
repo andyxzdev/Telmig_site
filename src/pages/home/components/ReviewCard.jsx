@@ -19,7 +19,7 @@ function ReviewCard({ name, details, rating, time, comment, verified = false, de
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="text-sm leading-snug font-bold text-white">{name}</h3>
-          {details && <p className="mt-1 text-xs text-white/60">{details}</p>}
+          {details && <p className="mt-1 text-sm text-white/60">{details}</p>}
         </div>
         <FcGoogle className="size-6 shrink-0" aria-hidden="true" />
       </div>
@@ -34,7 +34,7 @@ function ReviewCard({ name, details, rating, time, comment, verified = false, de
         ))}
         {verified && <BadgeCheck className="ml-1 size-4 fill-[#4285f4] text-white" aria-label="Avaliação verificada" />}
       </div>
-      <p className="mt-1 text-xs text-white/60">{time}</p>
+      <p className="mt-1 text-sm text-white/60">{time}</p>
       {comment && (
         <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-white/85">
           <p>{comment}</p>

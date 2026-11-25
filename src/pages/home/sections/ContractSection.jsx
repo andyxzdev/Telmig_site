@@ -35,12 +35,12 @@ function ContractSection() {
           href="/downloads/contrato-exemplo.pdf"
           download="contrato-telmig-exemplo.pdf"
           aria-describedby="contract-example-note"
-          className="mt-6 min-h-11! min-w-0! gap-2 rounded-lg! bg-title! text-xs! text-background! shadow-[0_0_20px_rgba(9,191,241,0.3)] max-[600px]:w-full"
+          className="mt-6 min-h-11! min-w-0! gap-2 rounded-lg! bg-title! text-sm! text-background! shadow-[0_0_20px_rgba(9,191,241,0.3)] max-[600px]:w-full"
         >
           <FileText className="size-4 shrink-0" aria-hidden="true" />
           Baixar Modelo de Contrato (PDF)
         </Button>
-        <p id="contract-example-note" className="mt-2 text-xs text-white/55">Arquivo de exemplo para demonstração.</p>
+        <p id="contract-example-note" className="mt-2 text-sm text-white/55">Arquivo de exemplo para demonstração.</p>
 
         <div className="mt-6 rounded-lg border border-title/20 bg-title/5 p-4">
           <p className="text-sm leading-relaxed text-[#a1adb4]">Para obter o contrato já assinado pela Telmig, acesse:</p>
@@ -49,7 +49,7 @@ function ContractSection() {
               <Button
                 key={label}
                 variant={index === accessOptions.length - 1 ? 'primary' : 'outline'}
-                className={`min-h-9! min-w-0! gap-1.5 rounded-md! px-3! text-[11px]! max-[500px]:w-full ${index === accessOptions.length - 1 ? 'bg-title! text-background! shadow-[0_0_16px_rgba(9,191,241,0.2)]' : 'text-title!'}`}
+                className={`min-h-9! min-w-0! gap-1.5 rounded-md! px-3! text-sm! max-[500px]:w-full ${index === accessOptions.length - 1 ? 'bg-title! text-background! shadow-[0_0_16px_rgba(9,191,241,0.2)]' : 'text-title!'}`}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"

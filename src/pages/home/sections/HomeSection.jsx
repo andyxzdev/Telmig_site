@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import heroBackground from "../../../assets/videos/videoHero.mp4";
-import logoT from "../../../assets/T.svg";
+import logoT from "../../../assets/novoT.svg";
 import Button from "../../../components/Button.jsx";
 import { companyLinks } from "../../../data/companyLinks.js";
 
@@ -11,46 +11,59 @@ gsap.registerPlugin(ScrollTrigger);
 function HomeSection() {
   const heroRef = useRef(null);
   const videoRef = useRef(null);
-  const maskRef = useRef(null);
   const contentRef = useRef(null);
 
   useLayoutEffect(() => {
     const context = gsap.context(() => {
-      const maskSize = () => window.innerWidth < 768 ? "650vmax" : "350vmax";
+      const maskSize = () => (window.innerWidth < 768 ? "800vmax" : "700vmax");
 
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: heroRef.current,
           start: "top top",
-          end: "+=180%",
+          end: () => `+=${heroRef.current.offsetHeight}`,
           scrub: 1,
           pin: true,
+          pinSpacing: false,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
 
       timeline
-        .to(videoRef.current, {
-          scale: 2.08,
-          ease: "none",
-          duration: 1,
-        }, 0)
-        .fromTo(maskRef.current, {
-          WebkitMaskSize: "0vmax",
-          maskSize: "0vmax",
-        }, {
-          WebkitMaskSize: maskSize,
-          maskSize,
-          ease: "none",
-          duration: 1,
-        }, 0)
-        .to(contentRef.current, {
-          autoAlpha: 0,
-          y: -40,
-          ease: "none",
-          duration: 0.25,
-        }, 0);
+        .to(
+          videoRef.current,
+          {
+            scale: 2.08,
+            ease: "none",
+            duration: 1,
+          },
+          0,
+        )
+        .fromTo(
+          heroRef.current,
+          {
+            WebkitMaskSize: "100% 100%, 0vmax",
+            maskSize: "100% 100%, 0vmax",
+          },
+          {
+            WebkitMaskSize: () => `100% 100%, ${maskSize()}`,
+            maskSize: () => `100% 100%, ${maskSize()}`,
+            ease: "none",
+            duration: 1,
+          },
+          0,
+        )
+        .to(
+          contentRef.current,
+          {
+            autoAlpha: 0,
+            y: -40,
+            ease: "none",
+            duration: 0.25,
+          },
+          0,
+        );
     }, heroRef);
 
     return () => context.revert();
@@ -59,8 +72,20 @@ function HomeSection() {
   return (
     <section
       ref={heroRef}
-      className="relative isolate flex min-h-[520px] lg:min-h-[720px] items-center justify-center overflow-hidden px-6 pt-[150px] pb-[100px] before:absolute before:inset-0 before:-z-1 before:bg-[rgb(0_8_18_/_28%)] before:content-[''] max-[600px]:min-h-[auto] max-[600px]:pt-[140px] max-[600px]:pb-32"
+      className="relative z-20 isolate flex min-h-[520px] lg:min-h-[720px] items-center justify-center overflow-hidden px-6 pt-[150px] pb-[100px] before:absolute before:inset-0 before:-z-1 before:bg-[rgb(0_8_18_/_28%)] before:content-[''] max-[600px]:min-h-[auto] max-[600px]:pt-[140px] max-[600px]:pb-32"
       aria-labelledby="home-title"
+      style={{
+        WebkitMaskImage: `linear-gradient(#fff 0 0), url("${logoT}")`,
+        maskImage: `linear-gradient(#fff 0 0), url("${logoT}")`,
+        WebkitMaskPosition: "center, center",
+        maskPosition: "center, center",
+        WebkitMaskRepeat: "no-repeat, no-repeat",
+        maskRepeat: "no-repeat, no-repeat",
+        WebkitMaskSize: "100% 100%, 0vmax",
+        maskSize: "100% 100%, 0vmax",
+        WebkitMaskComposite: "xor",
+        maskComposite: "exclude",
+      }}
     >
       <video
         ref={videoRef}
@@ -102,21 +127,6 @@ function HomeSection() {
           </Button>
         </div>
       </div>
-      <div
-        ref={maskRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-background will-change-[mask-size]"
-        style={{
-          WebkitMaskImage: `url("${logoT}")`,
-          maskImage: `url("${logoT}")`,
-          WebkitMaskPosition: "center",
-          maskPosition: "center",
-          WebkitMaskRepeat: "no-repeat",
-          maskRepeat: "no-repeat",
-          WebkitMaskSize: "0vmax",
-          maskSize: "0vmax",
-        }}
-      />
     </section>
   );
 }

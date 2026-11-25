@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00D9FF"/>
+      <stop offset="0.52" stop-color="#009BFF"/>
+      <stop offset="1" stop-color="#004BFF"/>
+    </linearGradient>
+  </defs>
+  <!-- Wi-Fi signal -->
+  <g fill="none" stroke="url(#blue)" stroke-width="24" stroke-linecap="round">
+    <path d="M154 92 Q256 7 358 92"/>
+    <path d="M190 133 Q256 75 322 133"/>
+    <path d="M224 173 Q256 145 288 173"/>
+  </g>
+  <circle cx="256" cy="202" r="14" fill="url(#blue)"/>
+  <!-- Letter T -->
+  <path fill="#11181F" d="M84 216 Q84 200 104 200 H408 Q428 200 428 216 V280 Q428 296 408 296 H322 V474 Q322 490 306 490 H206 Q190 490 190 474 V296 H104 Q84 296 84 280 Z"/>
+  <!-- Blue orbit swoosh -->
+  <path d="M112 390 C155 442 292 411 378 356 C430 322 455 278 435 250 C416 225 378 224 350 236 C405 219 454 229 466 259 C481 296 453 342 407 378 C314 451 167 474 103 440 C75 425 68 405 83 382 C94 365 118 348 145 332 C114 355 100 373 112 390 Z" fill="url(#blue)"/>
+</svg>

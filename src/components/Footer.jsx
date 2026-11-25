@@ -89,7 +89,7 @@ function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/55 max-[600px]:flex-col max-[600px]:text-center">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm leading-relaxed text-white/55 max-[600px]:flex-col max-[600px]:text-center">
           <p>© {new Date().getFullYear()} Telmig. Todos os direitos reservados.</p>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Informações legais">
             {legalLinks.map(({ label, href }) => (

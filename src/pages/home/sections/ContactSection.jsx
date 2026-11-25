@@ -35,7 +35,7 @@ function ContactSection() {
           {channels.map(({ text, href, icon, label }) => {
             const Icon = icon
             return (
-              <a key={href} href={href} aria-label={`${label}: ${text}`} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg bg-[#222827] px-4 py-2 text-[13px] font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-title">
+              <a key={href} href={href} aria-label={`${label}: ${text}`} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg bg-[#222827] px-4 py-2 text-[15px] font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-title">
                 <Icon className="size-5 shrink-0 text-title" aria-hidden="true" />
                 <span className="flex-1 text-center">{text}</span>
               </a>

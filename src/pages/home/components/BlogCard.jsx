@@ -20,7 +20,7 @@ function BlogCard({ post, delay = 0 }) {
           <div className="aspect-[16/10] bg-gradient-to-br from-[#123843] via-[#17272d] to-[#18232c]" aria-hidden="true" />
         )}
         <div className="flex flex-1 flex-col p-6">
-          <span className="text-xs font-bold text-title">{post.category}</span>
+          <span className="text-sm font-bold text-title">{post.category}</span>
           <h3 className="mt-3 text-xl leading-snug font-bold text-white">{post.title}</h3>
           <p className="mt-3 flex-1 text-sm leading-relaxed text-white/65">{post.excerpt}</p>
           <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-title group-hover:underline">

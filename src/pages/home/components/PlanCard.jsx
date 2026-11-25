@@ -24,7 +24,7 @@ function PlanCard({ speed, price, icon, label = `${speed} Mega`, benefits = defa
       transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : delay, ease: 'easeOut' }}
     >
       {featured && (
-        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-title px-3 py-1.5 text-[11px] font-bold leading-none text-background">
+        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-title px-3 py-1.5 text-[13px] font-bold leading-none text-background">
           DESTAQUE
         </span>
       )}
@@ -41,38 +41,40 @@ function PlanCard({ speed, price, icon, label = `${speed} Mega`, benefits = defa
       <p className="mt-3.5 mb-4 flex items-baseline justify-center gap-1 whitespace-nowrap">
         {price ? (
           <>
-            <span className="text-xs text-[#c0c9cc]">R$</span>
+            <span className="text-sm text-[#c0c9cc]">R$</span>
             <span className="text-[clamp(36px,3.8vw,44px)] font-bold leading-tight tracking-[-1px] text-white">
               {price.split(',')[0]}
               <span className="align-super text-[14px]">,{price.split(',')[1]}</span>
             </span>
-            <span className="text-xs text-[#c0c9cc]">/mês</span>
+            <span className="text-sm text-[#c0c9cc]">/mês</span>
           </>
         ) : (
           <span className="text-[26px] font-bold leading-tight tracking-[-1px] text-white">Sob consulta</span>
         )}
       </p>
 
-      <ul className="flex flex-col items-center gap-2 text-[13px] leading-[1.5] text-[#c0c9cc]">
+      <ul className="flex flex-col items-center gap-2 text-[15px] leading-[1.5] text-[#c0c9cc]">
         {benefits.map((benefit) => (
-          <li key={benefit} className="flex items-center justify-center gap-0.5">
-            <Check className="size-4 shrink-0 text-title" aria-hidden="true" />
-            {benefit}
+          <li key={benefit} className="flex w-full items-start justify-center gap-1">
+            <Check className="mt-[3px] size-4 shrink-0 text-title" aria-hidden="true" />
+            <span className="flex-1 text-left">{benefit}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-1 text-[9px] text-[#aeb9bd]">*Consulte condições</p>
+      <p className="mt-1 text-[13px] text-[#aeb9bd]">*Consulte condições</p>
 
-      <Button
-        variant={featured ? 'primary' : 'outline'}
-        className={`mt-auto min-h-11! w-full min-w-0! rounded-lg! text-sm! ${featured ? 'bg-title! text-background! shadow-[0_0_20px_rgba(9,191,241,0.35)]' : 'text-title!'}`}
-        href={`${companyLinks.whatsapp}?text=${encodeURIComponent(`Olá! Tenho interesse no plano de ${label}${speed === 2000 ? ' com Wi-Fi 7' : ''}.`)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Contratar plano de ${label}${speed === 2000 ? ' com Wi-Fi 7' : ''}`}
-      >
-        CONTRATAR
-      </Button>
+      <div className="mt-auto w-full pt-4">
+        <Button
+          variant={featured ? 'primary' : 'outline'}
+          className={`min-h-11! w-full min-w-0! rounded-lg! text-sm! ${featured ? 'bg-title! text-background! shadow-[0_0_20px_rgba(9,191,241,0.35)]' : 'text-title!'}`}
+          href={`${companyLinks.whatsapp}?text=${encodeURIComponent(`Olá! Tenho interesse no plano de ${label}${speed === 2000 ? ' com Wi-Fi 7' : ''}.`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Contratar plano de ${label}${speed === 2000 ? ' com Wi-Fi 7' : ''}`}
+        >
+          CONTRATAR
+        </Button>
+      </div>
     </Motion.article>
   )
 }

@@ -16,7 +16,7 @@ function PartnerBanner({ banner }) {
       <div className="mx-auto w-full max-w-[1280px] px-[7%] py-10">
         <div className="max-w-[62%] max-[700px]:max-w-full">
           <h3 className="text-[clamp(24px,3vw,44px)] leading-tight font-bold text-white">{banner.title}</h3>
-          <p className="mt-4 max-w-[650px] text-[clamp(13px,1.3vw,18px)] leading-relaxed text-white/80">{banner.description}</p>
+          <p className="mt-4 max-w-[650px] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-white/80">{banner.description}</p>
           <Button
             className="mt-6 min-h-11! min-w-0! rounded-lg! bg-title! text-background!"
             href={banner.href}
@@ -32,12 +32,12 @@ function PartnerBanner({ banner }) {
           <div className="flex flex-col items-center gap-2 rounded-xl bg-white/5 p-4 text-center">
             <Router className="size-9 text-white/75" aria-hidden="true" />
             <span className="text-sm font-semibold text-white">Sem mini nobreak</span>
-            <span className="inline-flex items-center gap-1.5 text-xs text-white/65"><X className="size-4 text-red-400" aria-hidden="true" /> Luz acabou</span>
+            <span className="inline-flex items-center gap-1.5 text-sm text-white/65"><X className="size-4 text-red-400" aria-hidden="true" /> Luz acabou</span>
           </div>
           <div className="flex flex-col items-center gap-2 rounded-xl bg-white/5 p-4 text-center">
             <div className="flex items-center gap-1.5"><Router className="size-8 text-white" aria-hidden="true" /><Zap className="size-6 text-title" aria-hidden="true" /></div>
             <span className="text-sm font-semibold text-white">Com mini nobreak</span>
-            <span className="inline-flex items-center gap-1.5 text-xs text-white/75"><Check className="size-4 text-emerald-400" aria-hidden="true" /> Roteador ligado</span>
+            <span className="inline-flex items-center gap-1.5 text-sm text-white/75"><Check className="size-4 text-emerald-400" aria-hidden="true" /> Roteador ligado</span>
           </div>
         </div>
       )}
