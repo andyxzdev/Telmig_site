@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import heroBackground from "../../../assets/videos/videoHero.mp4";
-import logoT from "../../../assets/novoT.svg";
+import logoT from "../../../assets/t teste.png";
 import Button from "../../../components/Button.jsx";
 import { companyLinks } from "../../../data/companyLinks.js";
 
@@ -12,11 +12,10 @@ function HomeSection() {
   const heroRef = useRef(null);
   const videoRef = useRef(null);
   const contentRef = useRef(null);
+  const logoRef = useRef(null);
 
   useLayoutEffect(() => {
     const context = gsap.context(() => {
-      const maskSize = () => (window.innerWidth < 768 ? "800vmax" : "700vmax");
-
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: heroRef.current,
@@ -31,24 +30,35 @@ function HomeSection() {
       });
 
       timeline
+        .fromTo(
+          logoRef.current,
+          {
+            autoAlpha: 0,
+            scale: 0.35,
+            transformOrigin: "center center",
+          },
+          {
+            autoAlpha: 1,
+            scale: 1,
+            ease: "none",
+            duration: 0.25,
+          },
+          0.05,
+        )
+        .to(
+          logoRef.current,
+          {
+            autoAlpha: 0,
+            scale: 1.12,
+            ease: "none",
+            duration: 0.3,
+          },
+          0.35,
+        )
         .to(
           videoRef.current,
           {
             scale: 2.08,
-            ease: "none",
-            duration: 1,
-          },
-          0,
-        )
-        .fromTo(
-          heroRef.current,
-          {
-            WebkitMaskSize: "100% 100%, 0vmax",
-            maskSize: "100% 100%, 0vmax",
-          },
-          {
-            WebkitMaskSize: () => `100% 100%, ${maskSize()}`,
-            maskSize: () => `100% 100%, ${maskSize()}`,
             ease: "none",
             duration: 1,
           },
@@ -70,22 +80,10 @@ function HomeSection() {
   }, []);
 
   return (
+    <div ref={heroRef} className="relative z-20">
     <section
-      ref={heroRef}
-      className="relative z-20 isolate flex min-h-[520px] lg:min-h-[720px] items-center justify-center overflow-hidden px-6 pt-[150px] pb-[100px] before:absolute before:inset-0 before:-z-1 before:bg-[rgb(0_8_18_/_28%)] before:content-[''] max-[600px]:min-h-[auto] max-[600px]:pt-[140px] max-[600px]:pb-32"
+      className="relative isolate flex min-h-[520px] lg:min-h-[720px] items-center justify-center overflow-hidden px-6 pt-[150px] pb-[100px] before:absolute before:inset-0 before:-z-1 before:bg-[rgb(0_8_18_/_28%)] before:content-[''] max-[600px]:min-h-[auto] max-[600px]:pt-[140px] max-[600px]:pb-32"
       aria-labelledby="home-title"
-      style={{
-        WebkitMaskImage: `linear-gradient(#fff 0 0), url("${logoT}")`,
-        maskImage: `linear-gradient(#fff 0 0), url("${logoT}")`,
-        WebkitMaskPosition: "center, center",
-        maskPosition: "center, center",
-        WebkitMaskRepeat: "no-repeat, no-repeat",
-        maskRepeat: "no-repeat, no-repeat",
-        WebkitMaskSize: "100% 100%, 0vmax",
-        maskSize: "100% 100%, 0vmax",
-        WebkitMaskComposite: "xor",
-        maskComposite: "exclude",
-      }}
     >
       <video
         ref={videoRef}
@@ -128,6 +126,14 @@ function HomeSection() {
         </div>
       </div>
     </section>
+      <img
+        ref={logoRef}
+        src={logoT}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 z-10 w-[min(100vw,900px)] -translate-x-1/2 -translate-y-1/2 object-contain opacity-0"
+      />
+    </div>
   );
 }
 
