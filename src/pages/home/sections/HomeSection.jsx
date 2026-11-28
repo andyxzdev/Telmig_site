@@ -23,7 +23,6 @@ function HomeSection() {
           end: () => `+=${heroRef.current.offsetHeight}`,
           scrub: 1,
           pin: true,
-          pinSpacing: false,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -131,7 +130,7 @@ function HomeSection() {
         src={logoT}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 z-10 w-[min(100vw,900px)] -translate-x-1/2 -translate-y-1/2 object-contain opacity-0"
+        className="pointer-events-none absolute top-1/2 left-1/2 z-10 w-[min(90vw,680px)] -translate-x-1/2 -translate-y-1/2 object-contain opacity-0"
       />
     </div>
   );
