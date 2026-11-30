@@ -12,6 +12,7 @@ const links = [
   ['Benefícios', '#beneficios'],
   ['Sobre', '#sobre'],
   ['Suporte', '#suporte'],
+  ['Empresas', '/empresas'],
 ]
 
 function Header() {
@@ -40,9 +41,14 @@ function Header() {
         aria-label="Menu principal"
       >
         <div className="flex items-center gap-4 max-[1150px]:gap-3 max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:gap-5">
-          {links.map(([label, href]) => (
-            <a className="whitespace-nowrap text-sm font-normal text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-title max-[1150px]:text-sm max-[960px]:text-sm" key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
-          ))}
+          {links.map(([label, href]) => {
+            const className = 'whitespace-nowrap text-sm font-normal text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-title max-[1150px]:text-sm max-[960px]:text-sm'
+            return href.startsWith('/') ? (
+              <Link className={className} key={href} to={href} onClick={() => setMenuOpen(false)}>{label}</Link>
+            ) : (
+              <a className={className} key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+            )
+          })}
         </div>
         <div className="flex items-center gap-2.5 max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:gap-5">
           <Button className="max-[1150px]:min-w-auto max-[1150px]:text-sm" variant="outline" href={companyLinks.subscriberPortal} target="_blank" rel="noopener noreferrer">Central do assinante</Button>

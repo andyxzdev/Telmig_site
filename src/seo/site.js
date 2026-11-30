@@ -34,7 +34,7 @@ export function getPageMetadata(pathname, posts) {
   }
 
   if (path === '/empresas') {
-    return { ...base, title: 'Empresas | Telmig', description: 'Página de soluções Telmig para empresas em preparação.', robots: 'noindex, follow' }
+    return { ...base, title: 'Internet e conectividade empresarial em Sabará | Telmig', description: 'Conheça as soluções de internet, conectividade e infraestrutura da Telmig para empresas em Sabará e região.' }
   }
 
   const post = posts.find((item) => path === `/blog/${item.slug}`)
