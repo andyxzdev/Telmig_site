@@ -1,4 +1,5 @@
 import { Crown, Router, Wifi, Zap } from 'lucide-react'
+import plansBackground from '../../../assets/banners/business-people-using-internet.webp'
 import PlanCard from '../components/PlanCard.jsx'
 
 const plans = [
@@ -18,7 +19,8 @@ const plans = [
 
 function PlansSection() {
   return (
-    <section id="planos" className="relative z-10 -mt-px overflow-hidden bg-[radial-gradient(ellipse_at_50%_56%,rgba(9,191,241,0.13),transparent_68%),var(--color-background)] px-6 pt-[112px] pb-14" aria-labelledby="plans-title">
+    <section id="planos" className="relative z-10 isolate -mt-px overflow-hidden bg-[radial-gradient(ellipse_at_50%_56%,rgba(9,191,241,0.13),transparent_68%),var(--color-background)] px-6 pt-[112px] pb-14" aria-labelledby="plans-title">
+      <img src={plansBackground} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center opacity-[0.08]" />
       <h2 id="plans-title" className="text-center text-[32px] leading-tight font-bold tracking-[-0.8px] text-white max-[600px]:text-[28px]">
         Escolha seu <span className="text-title">plano ideal</span>
       </h2>

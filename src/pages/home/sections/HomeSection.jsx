@@ -15,6 +15,23 @@ function HomeSection() {
   const logoRef = useRef(null);
 
   useLayoutEffect(() => {
+    const logoElement = logoRef.current;
+    let refreshFrame = 0;
+    const updateLogoSize = () => {
+      const isMobile = window.matchMedia("(max-width: 600px)").matches;
+      gsap.set(logoElement, {
+        width: isMobile ? "76vw" : "90vw",
+        maxWidth: isMobile ? "420px" : "680px",
+      });
+      cancelAnimationFrame(refreshFrame);
+      refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+
+    updateLogoSize();
+    window.addEventListener("resize", updateLogoSize);
+    window.addEventListener("orientationchange", updateLogoSize);
+    logoElement?.addEventListener("load", updateLogoSize);
+
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -75,7 +92,13 @@ function HomeSection() {
         );
     }, heroRef);
 
-    return () => context.revert();
+    return () => {
+      context.revert();
+      cancelAnimationFrame(refreshFrame);
+      window.removeEventListener("resize", updateLogoSize);
+      window.removeEventListener("orientationchange", updateLogoSize);
+      logoElement?.removeEventListener("load", updateLogoSize);
+    };
   }, []);
 
   return (
@@ -130,7 +153,7 @@ function HomeSection() {
         src={logoT}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 z-10 w-[min(90vw,680px)] -translate-x-1/2 -translate-y-1/2 object-contain opacity-0"
+        className="pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 object-contain opacity-0"
       />
     </div>
   );

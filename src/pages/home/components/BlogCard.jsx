@@ -15,7 +15,7 @@ function BlogCard({ post, delay = 0 }) {
     >
       <Link to={`/blog/${post.slug}`} className="group flex h-full flex-col focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-title" aria-label={`Ler artigo: ${post.title}`}>
         {post.banner ? (
-          <img src={post.banner} alt={post.bannerAlt} className="aspect-[16/10] w-full object-cover object-center" loading="lazy" />
+          <img src={post.banner} alt={post.bannerAlt} className="aspect-[16/10] w-full bg-[#101720] object-contain object-center" loading="lazy" />
         ) : (
           <div className="aspect-[16/10] bg-gradient-to-br from-[#123843] via-[#17272d] to-[#18232c]" aria-hidden="true" />
         )}

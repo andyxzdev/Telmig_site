@@ -1,8 +1,8 @@
 import { ArrowDown, Network, Phone, RadioTower, Server, ShieldCheck } from 'lucide-react'
 import { createElement } from 'react'
-import businessBanner from '../../../assets/banners/business-people-using-internet.webp'
+import businessBanner from '../../../assets/banners/banner-pagina-empresas.jpg'
 import providersImage from '../../../assets/banners/hologram-projector-screen-with-cloud-system-technology.webp'
-import mobileImage from '../../../assets/banners/woman-with-phone-surfing-social-media.webp'
+import mobileImage from '../../../assets/images/facial-recognition-collage-concept.webp'
 import networksImage from '../../../assets/images/redes.jpg'
 import protectionImage from '../../../assets/images/prteção.jpg'
 import telephonyImage from '../../../assets/images/telefonia.jpg'
@@ -18,7 +18,7 @@ const solutionGroups = [
     title: 'Internet e mobilidade',
     icon: RadioTower,
     image: mobileImage,
-    imageAlt: 'Pessoa usando o celular',
+    imageAlt: 'Homem usando o celular',
     ctaLabel: 'Consultar disponibilidade',
     ctaMessage: 'Olá! Gostaria de consultar internet e mobilidade para minha empresa.',
     solutions: [
@@ -106,16 +106,16 @@ function EmpresasSection() {
       </header>
 
       <section aria-labelledby="empresas-title" className="relative isolate overflow-hidden border-b border-white/10">
-        <img src={businessBanner} alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-40" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/90 to-background/55" aria-hidden="true" />
-        <div className="mx-auto grid min-h-[560px] max-w-[1280px] items-center gap-10 px-6 py-24 md:grid-cols-[1.1fr_0.9fr] md:px-10 lg:min-h-[640px]">
+        <img src={businessBanner} alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-65" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/75 via-background/65 to-background/30" aria-hidden="true" />
+        <div className="mx-auto grid min-h-[560px] max-w-[1280px] items-center gap-10 px-6 py-24 md:grid-cols-1 md:px-10 lg:min-h-[640px]">
           <div className="max-w-[680px]">
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-title">Conectividade empresarial</p>
             <h1 id="empresas-title" className="m-0 text-[clamp(38px,5.2vw,68px)] leading-[1.08] tracking-[-2px] text-white">
               Da internet da loja à rede que conecta suas filiais.
             </h1>
             <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-white/80 md:text-xl">
-              Conectividade para empresas em Sabará e região.
+              Conectividade para empresas em Belo Horizonte e região.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button className="min-h-[46px] px-6 text-base" href={whatsappLink('Olá! Gostaria de falar com um consultor Telmig sobre soluções para empresas.')} target="_blank" rel="noopener noreferrer">
@@ -126,41 +126,37 @@ function EmpresasSection() {
               </a>
             </div>
           </div>
-          <div className="hidden justify-end md:flex" aria-hidden="true">
-            <div className="flex size-64 items-center justify-center rounded-full border border-title/30 bg-background/50 shadow-[0_0_90px_rgba(9,191,241,0.18)] lg:size-80">
-              <RadioTower className="size-28 text-title lg:size-36" strokeWidth={1.1} />
-            </div>
-          </div>
         </div>
       </section>
 
       <section id="solucoes" aria-labelledby="solutions-title" className="scroll-mt-8 px-6 py-20 md:px-10 md:py-28">
         <div className="mx-auto max-w-[1280px]">
-          <div className="mb-12 max-w-[720px]">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-title">Telmig para empresas</p>
-            <h2 id="solutions-title" className="m-0 text-[clamp(32px,4vw,48px)] leading-tight text-white">Soluções para sua empresa</h2>
+          <div className="mx-auto mb-12 max-w-[720px]">
+            <p className="mb-3 text-center text-sm font-bold uppercase tracking-[0.18em] text-title">Telmig para empresas</p>
+            <h2 id="solutions-title" className="m-0 text-center text-[clamp(32px,4vw,48px)] leading-tight text-white">Soluções para sua empresa</h2>
           </div>
 
-          <div className="grid gap-6">
+          <div className="grid gap-0">
             {solutionGroups.map(({ id, title, icon: Icon, image, imageAlt, solutions, ctaLabel, ctaMessage }, index) => {
               const imageOnRight = index % 2 === 1
+              const lightSection = ['redes-locais-protecao', 'telefonia-empresarial', 'provedores'].includes(id)
               return (
                 <section
                   key={id}
                   id={id}
                   aria-labelledby={`${id}-title`}
-                  className={`scroll-mt-8 grid items-center gap-10 border-b border-white/10 py-12 last:border-0 md:gap-16 md:py-16 ${imageOnRight ? 'md:grid-cols-[1.2fr_0.9fr]' : 'md:grid-cols-[0.9fr_1.2fr]'}`}
+                  className={`scroll-mt-8 grid items-center gap-10 py-12 md:gap-16 md:py-16 ${lightSection ? "relative isolate border-0 bg-white text-[#111827] before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-white before:content-['']" : 'border-b border-white/10 bg-background text-white'} ${index === solutionGroups.length - 1 ? 'border-0' : ''} ${imageOnRight ? 'md:grid-cols-[1.2fr_0.9fr]' : 'md:grid-cols-[0.9fr_1.2fr]'}`}
                 >
                 <img src={image} alt={imageAlt} className={`aspect-square w-full rounded-2xl object-cover object-center max-[800px]:mx-auto max-[800px]:max-w-[420px] ${imageOnRight ? 'md:col-start-2 md:row-start-1' : ''}`} loading="lazy" />
                 <div className={`max-[800px]:mx-auto max-[800px]:w-full max-[800px]:max-w-[540px] ${imageOnRight ? 'md:col-start-1 md:row-start-1' : ''}`}>
-                  <span className="mb-3 block text-title" aria-hidden="true">
+                  <span className={`mb-3 block ${lightSection ? 'text-[#111827]' : 'text-title'}`} aria-hidden="true">
                     {createElement(Icon, { className: 'size-8' })}
                   </span>
-                  <h3 id={`${id}-title`} className="m-0 text-[clamp(26px,3vw,36px)] leading-tight text-white">{title}</h3>
-                  <ul className="mt-5 list-[square] space-y-3 pl-6 text-base leading-relaxed text-white/75 md:text-lg">
+                  <h3 id={`${id}-title`} className={`m-0 text-[clamp(26px,3vw,36px)] leading-tight ${lightSection ? 'text-[#111827]' : 'text-white'}`}>{title}</h3>
+                  <ul className={`mt-5 list-[square] space-y-3 pl-6 text-base leading-relaxed md:text-lg ${lightSection ? 'text-[#374151]' : 'text-white/75'}`}>
                     {solutions.map(({ title: solutionTitle, description }) => (
                       <li key={solutionTitle}>
-                        <span className="font-semibold text-white">{solutionTitle}</span>
+                        <span className={`font-semibold ${lightSection ? 'text-[#111827]' : 'text-white'}`}>{solutionTitle}</span>
                         <span>: {description}</span>
                       </li>
                     ))}
