@@ -1,6 +1,6 @@
 import { Download } from 'lucide-react'
 import { motion as Motion, useReducedMotion } from 'framer-motion'
-import appImage from '../../../assets/images/facial-recognition-collage-concept.webp'
+import appImage from '../../../assets/images/apptelmig.png'
 import Button from '../../../components/Button.jsx'
 import { companyLinks } from '../../../data/companyLinks.js'
 
@@ -19,9 +19,9 @@ function SubscriberAppSection() {
       <div className="mx-auto grid max-w-[1120px] grid-cols-[0.9fr_1.2fr] items-center gap-16 max-[800px]:grid-cols-1 max-[800px]:gap-10">
         <Motion.img
           src={appImage}
-          alt="Homem utilizando um aplicativo no celular"
-          width={7242}
-          height={4828}
+          alt="Pessoa acessando o aplicativo Sou Telmig no celular"
+          width={1199}
+          height={1312}
           loading="lazy"
           className="aspect-square w-full rounded-2xl object-cover object-center max-[800px]:mx-auto max-[800px]:max-w-[420px]"
           initial={{ opacity: 0, y: reducedMotion ? 0 : 32 }}

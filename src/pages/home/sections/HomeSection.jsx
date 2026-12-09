@@ -20,6 +20,11 @@ function HomeSection() {
     const updateLogoSize = () => {
       const isMobile = window.matchMedia("(max-width: 600px)").matches;
       gsap.set(logoElement, {
+        position: "absolute",
+        top: "50%",
+        left: "50%",
+        xPercent: -50,
+        yPercent: -50,
         width: isMobile ? "76vw" : "90vw",
         maxWidth: isMobile ? "420px" : "680px",
       });
@@ -147,14 +152,14 @@ function HomeSection() {
           </Button>
         </div>
       </div>
-    </section>
       <img
         ref={logoRef}
         src={logoT}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 object-contain opacity-0"
+        className="pointer-events-none absolute z-10 object-contain opacity-0"
       />
+    </section>
     </div>
   );
 }
