@@ -1,5 +1,7 @@
 import ReviewCard from '../components/ReviewCard.jsx'
 import { motion as Motion, useReducedMotion } from 'framer-motion'
+import reviewsBackground from '../../../assets/banners/globe 1.webp'
+import SectionBackground from '../../../components/SectionBackground.jsx'
 
 const reviews = [
   {
@@ -40,7 +42,8 @@ function ReviewsSection() {
   const reducedMotion = useReducedMotion()
 
   return (
-    <section className="bg-background px-6 pt-[112px] pb-20" aria-labelledby="reviews-title">
+    <section className="relative isolate bg-background px-6 pt-[112px] pb-20" aria-labelledby="reviews-title">
+      <SectionBackground image={reviewsBackground} />
       <h2 id="reviews-title" className="text-center text-[36px] leading-tight font-bold tracking-[-0.8px] text-white max-[600px]:text-[28px]">
         O que nossos <span className="text-title">clientes</span> dizem
       </h2>

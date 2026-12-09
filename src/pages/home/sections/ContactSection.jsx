@@ -1,5 +1,7 @@
 import { Mail, Phone } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
+import contactBackground from '../../../assets/banners/woman-with-phone-surfing-social-media.webp'
+import SectionBackground from '../../../components/SectionBackground.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import contactImage from '../../../assets/images/close-up-employee-server-hub-coordinating-technicians-using-mic.webp'
 
@@ -11,7 +13,8 @@ const channels = [
 
 function ContactSection() {
   return (
-    <section id="contato" className="bg-background px-6 pt-[112px] pb-20" aria-labelledby="contact-title">
+    <section id="contato" className="relative isolate bg-background px-6 pt-[112px] pb-20" aria-labelledby="contact-title">
+      <SectionBackground image={contactBackground} />
       <h2 id="contact-title" className="text-center text-[36px] leading-tight font-bold tracking-[-0.8px] text-white max-[600px]:text-[28px]">
         Fale <span className="text-title">conosco</span>
       </h2>

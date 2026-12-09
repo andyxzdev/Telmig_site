@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion'
+import partnerBackground from '../../../assets/banners/image 34.webp'
+import partnerSurfaceBackground from '../../../assets/banners/couple-using-their-modern-devices-while-home-together.webp'
+import SectionBackground from '../../../components/SectionBackground.jsx'
 import PartnerBanner from '../components/PartnerBanner.jsx'
 import partnerBanners from '../data/partnerBanners.js'
 
@@ -31,9 +34,10 @@ function PartnersSection() {
   }
 
   return (
-    <section className="bg-white pt-[112px]" aria-label="Ofertas e soluções Telmig">
+    <section className="relative isolate bg-white pt-[112px]" aria-label="Ofertas e soluções Telmig">
+      <SectionBackground image={partnerSurfaceBackground} light />
       <div
-        className="relative overflow-hidden bg-background"
+        className="relative isolate overflow-hidden bg-background"
         role="region"
         aria-roledescription="carrossel"
         aria-label="Banners de ofertas e soluções"
@@ -44,6 +48,7 @@ function PartnersSection() {
           if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
         }}
       >
+        <SectionBackground image={partnerBackground} />
         <AnimatePresence initial={false} mode="wait">
           <Motion.div
             key={partnerBanners[activeIndex].id}

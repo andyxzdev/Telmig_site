@@ -17,7 +17,7 @@ function Home() {
   return (
     <div className="relative">
       <Header />
-      <main>
+      <main className="space-y-0">
         <HomeSection />
         <PlansSection />
         <CoverageSection />

@@ -1,6 +1,8 @@
 import { Download } from 'lucide-react'
 import { motion as Motion, useReducedMotion } from 'framer-motion'
 import appImage from '../../../assets/images/apptelmig.png'
+import subscriberBackground from '../../../assets/banners/young-beautiful-girl-uses-laptop-cafe-surfing-internet.webp'
+import SectionBackground from '../../../components/SectionBackground.jsx'
 import Button from '../../../components/Button.jsx'
 import { companyLinks } from '../../../data/companyLinks.js'
 
@@ -15,7 +17,8 @@ function SubscriberAppSection() {
   const reducedMotion = useReducedMotion()
 
   return (
-    <section className="bg-white px-6 pt-[112px] pb-20" aria-labelledby="subscriber-app-title">
+    <section className="relative isolate bg-white px-6 pt-[112px] pb-20" aria-labelledby="subscriber-app-title">
+      <SectionBackground image={subscriberBackground} light />
       <div className="mx-auto grid max-w-[1120px] grid-cols-[0.9fr_1.2fr] items-center gap-16 max-[800px]:grid-cols-1 max-[800px]:gap-10">
         <Motion.img
           src={appImage}

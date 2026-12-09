@@ -1,7 +1,9 @@
 import { useRef } from 'react'
 import { motion as Motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import globe from '../../../assets/banners/globe 1.webp'
+import coverageBackground from '../../../assets/banners/medium-shot-smiley-woman-with-laptop.webp'
 import CoverageForm from '../components/CoverageForm.jsx'
+import SectionBackground from '../../../components/SectionBackground.jsx'
 
 function CoverageSection() {
   const sectionRef = useRef(null)
@@ -13,7 +15,8 @@ function CoverageSection() {
   const rotate = useTransform(scrollYProgress, [0, 1], [-175, 135])
 
   return (
-    <section ref={sectionRef} id="cobertura" className="bg-background px-6 pt-[112px] pb-24" aria-labelledby="coverage-title">
+    <section ref={sectionRef} id="cobertura" className="relative isolate bg-background px-6 pt-[112px] pb-24" aria-labelledby="coverage-title">
+      <SectionBackground image={coverageBackground} />
       <div className="mx-auto grid max-w-[900px] grid-cols-2 items-center gap-20 max-[700px]:grid-cols-1 max-[700px]:gap-10">
         <Motion.div
           initial={{ opacity: 0, y: reducedMotion ? 0 : 32 }}

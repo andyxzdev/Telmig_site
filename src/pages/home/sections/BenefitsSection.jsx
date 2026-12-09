@@ -1,4 +1,6 @@
 import { Gauge, Gift, Headphones, ShieldCheck, Wifi } from 'lucide-react'
+import benefitsBackground from '../../../assets/banners/couple-using-their-modern-devices-while-home-together.webp'
+import SectionBackground from '../../../components/SectionBackground.jsx'
 import BenefitCard from '../components/BenefitCard.jsx'
 
 const benefits = [
@@ -11,7 +13,8 @@ const benefits = [
 
 function BenefitsSection() {
   return (
-    <section id="beneficios" className="bg-white px-6 pt-[112px] pb-20" aria-labelledby="benefits-title">
+    <section id="beneficios" className="relative isolate bg-white px-6 pt-[112px] pb-20" aria-labelledby="benefits-title">
+      <SectionBackground image={benefitsBackground} light />
       <h2 id="benefits-title" className="text-center text-[36px] leading-tight font-bold tracking-[-0.8px] text-content-dark max-[600px]:text-[28px]">
         Por que escolher a <span className="text-[#009fc5]">Telmig</span>
       </h2>

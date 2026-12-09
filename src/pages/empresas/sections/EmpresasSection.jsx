@@ -2,6 +2,13 @@ import { ArrowDown, Network, Phone, RadioTower, Server, ShieldCheck } from 'luci
 import { createElement } from 'react'
 import businessBanner from '../../../assets/banners/banner-pagina-empresas.jpg'
 import providersImage from '../../../assets/banners/hologram-projector-screen-with-cloud-system-technology.webp'
+import internetBackground from '../../../assets/banners/medium-shot-smiley-woman-with-laptop.webp'
+import networkBackground from '../../../assets/banners/mesh-home-network.svg'
+import protectionBackground from '../../../assets/banners/image 34.webp'
+import telephonyBackground from '../../../assets/banners/woman-with-phone-surfing-social-media.webp'
+import providersBackground from '../../../assets/banners/hologram-projector-screen-with-cloud-system-technology.webp'
+import solutionsBackground from '../../../assets/banners/business-people-using-internet.webp'
+import proposalBackground from '../../../assets/banners/banner-elite-C9jALuP7.jpg'
 import mobileImage from '../../../assets/images/facial-recognition-collage-concept.webp'
 import networksImage from '../../../assets/images/redes.jpg'
 import protectionImage from '../../../assets/images/prteção.jpg'
@@ -9,6 +16,7 @@ import telephonyImage from '../../../assets/images/telefonia.jpg'
 import Button from '../../../components/Button.jsx'
 import { companyLinks } from '../../../data/companyLinks.js'
 import logo from '../../../assets/logo.webp'
+import SectionBackground from '../../../components/SectionBackground.jsx'
 
 const whatsappLink = (message) => `${companyLinks.whatsapp}?text=${encodeURIComponent(message)}`
 
@@ -18,6 +26,7 @@ const solutionGroups = [
     title: 'Internet e mobilidade',
     icon: RadioTower,
     image: mobileImage,
+    background: internetBackground,
     imageAlt: 'Homem usando o celular',
     ctaLabel: 'Consultar disponibilidade',
     ctaMessage: 'Olá! Gostaria de consultar internet e mobilidade para minha empresa.',
@@ -32,6 +41,7 @@ const solutionGroups = [
     title: 'Rede entre unidades',
     icon: Network,
     image: networksImage,
+    background: networkBackground,
     imageAlt: 'Representação de uma rede digital com cadeados',
     ctaLabel: 'Conectar minhas unidades',
     ctaMessage: 'Olá! Gostaria de conectar unidades da minha empresa com a Telmig.',
@@ -46,6 +56,7 @@ const solutionGroups = [
     title: 'Redes locais e proteção',
     icon: ShieldCheck,
     image: protectionImage,
+    background: protectionBackground,
     imageAlt: 'Globo com rede digital interconectada',
     ctaLabel: 'Proteger minha rede',
     ctaMessage: 'Olá! Gostaria de conhecer as soluções de redes locais e proteção para minha empresa.',
@@ -61,6 +72,7 @@ const solutionGroups = [
     title: 'Telefonia empresarial',
     icon: Phone,
     image: telephonyImage,
+    background: telephonyBackground,
     imageAlt: 'Atendentes usando headset durante o trabalho',
     ctaLabel: 'Conhecer telefonia empresarial',
     ctaMessage: 'Olá! Gostaria de conhecer as soluções de telefonia empresarial da Telmig.',
@@ -74,6 +86,7 @@ const solutionGroups = [
     title: 'Infraestrutura para provedores',
     icon: Server,
     image: providersImage,
+    background: providersBackground,
     imageAlt: 'Tela com símbolos de Wi-Fi e nuvem',
     ctaLabel: 'Falar sobre infraestrutura',
     ctaMessage: 'Olá! Gostaria de conversar sobre infraestrutura para provedores.',
@@ -129,15 +142,18 @@ function EmpresasSection() {
         </div>
       </section>
 
-      <section id="solucoes" aria-labelledby="solutions-title" className="scroll-mt-8 px-6 py-20 md:px-10 md:py-28">
-        <div className="mx-auto max-w-[1280px]">
+      <section id="solucoes" aria-labelledby="solutions-title" className="relative isolate scroll-mt-8 py-20 md:py-28">
+        <SectionBackground image={solutionsBackground} />
+        <div className="mx-auto max-w-[1360px] px-6 md:px-10">
           <div className="mx-auto mb-12 max-w-[720px]">
             <p className="mb-3 text-center text-sm font-bold uppercase tracking-[0.18em] text-title">Telmig para empresas</p>
             <h2 id="solutions-title" className="m-0 text-center text-[clamp(32px,4vw,48px)] leading-tight text-white">Soluções para sua empresa</h2>
           </div>
 
-          <div className="grid gap-0">
-            {solutionGroups.map(({ id, title, icon: Icon, image, imageAlt, solutions, ctaLabel, ctaMessage }, index) => {
+        </div>
+
+        <div className="grid gap-0">
+            {solutionGroups.map(({ id, title, icon: Icon, image, imageAlt, background, solutions, ctaLabel, ctaMessage }, index) => {
               const imageOnRight = index % 2 === 1
               const lightSection = ['redes-locais-protecao', 'telefonia-empresarial', 'provedores'].includes(id)
               return (
@@ -145,10 +161,12 @@ function EmpresasSection() {
                   key={id}
                   id={id}
                   aria-labelledby={`${id}-title`}
-                  className={`scroll-mt-8 grid items-center gap-10 py-12 md:gap-16 md:py-16 ${lightSection ? "relative isolate border-0 bg-white text-[#111827] before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-white before:content-['']" : 'border-b border-white/10 bg-background text-white'} ${index === solutionGroups.length - 1 ? 'border-0' : ''} ${imageOnRight ? 'md:grid-cols-[1.2fr_0.9fr]' : 'md:grid-cols-[0.9fr_1.2fr]'}`}
+                  className={`relative isolate scroll-mt-8 py-12 md:py-16 ${lightSection ? 'border-0 bg-white text-[#111827]' : 'border-b border-white/10 bg-background text-white'} ${index === solutionGroups.length - 1 ? 'border-0' : ''}`}
                 >
-                <img src={image} alt={imageAlt} className={`aspect-square w-full rounded-2xl object-cover object-center max-[800px]:mx-auto max-[800px]:max-w-[420px] ${imageOnRight ? 'md:col-start-2 md:row-start-1' : ''}`} loading="lazy" />
-                <div className={`max-[800px]:mx-auto max-[800px]:w-full max-[800px]:max-w-[540px] ${imageOnRight ? 'md:col-start-1 md:row-start-1' : ''}`}>
+                  <SectionBackground image={background} light={lightSection} />
+                  <div className={`mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-10 px-6 md:gap-16 md:px-10 ${imageOnRight ? 'md:grid-cols-[1.2fr_0.9fr]' : 'md:grid-cols-[0.9fr_1.2fr]'}`}>
+                  <img src={image} alt={imageAlt} className={`aspect-square w-full rounded-2xl object-cover object-center max-[800px]:mx-auto max-[800px]:max-w-[420px] ${imageOnRight ? 'md:col-start-2 md:row-start-1' : ''}`} loading="lazy" />
+                  <div className={`max-[800px]:mx-auto max-[800px]:w-full max-[800px]:max-w-[540px] ${imageOnRight ? 'md:col-start-1 md:row-start-1' : ''}`}>
                   <span className={`mb-3 block ${lightSection ? 'text-[#111827]' : 'text-title'}`} aria-hidden="true">
                     {createElement(Icon, { className: 'size-8' })}
                   </span>
@@ -164,15 +182,16 @@ function EmpresasSection() {
                   <Button className="mt-7 min-h-[42px] px-5" href={whatsappLink(ctaMessage)} target="_blank" rel="noopener noreferrer">
                     {ctaLabel}
                   </Button>
-                </div>
+                  </div>
+                  </div>
                 </section>
               )
             })}
-          </div>
         </div>
       </section>
 
-      <section aria-labelledby="proposal-title" className="border-y border-white/10 bg-[#0c1319] px-6 py-16 md:px-10 md:py-20">
+      <section aria-labelledby="proposal-title" className="relative isolate border-y border-white/10 bg-[#0c1319] px-6 py-16 md:px-10 md:py-20">
+        <SectionBackground image={proposalBackground} fullBleed />
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-7 md:flex-row md:items-center">
           <div>
             <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-title">Vamos conversar?</p>

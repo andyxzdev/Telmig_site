@@ -1,5 +1,7 @@
 import { ExternalLink, FileText } from 'lucide-react'
 import { motion as Motion, useReducedMotion } from 'framer-motion'
+import contractBackground from '../../../assets/images/close-up-employee-server-hub-coordinating-technicians-using-mic.webp'
+import SectionBackground from '../../../components/SectionBackground.jsx'
 import Button from '../../../components/Button.jsx'
 import { companyLinks } from '../../../data/companyLinks.js'
 
@@ -14,7 +16,8 @@ function ContractSection() {
   const reducedMotion = useReducedMotion()
 
   return (
-    <section className="bg-background px-6 pt-[112px] pb-20" aria-labelledby="contract-title">
+    <section className="relative isolate bg-background px-6 pt-[112px] pb-20" aria-labelledby="contract-title">
+      <SectionBackground image={contractBackground} />
       <h2 id="contract-title" className="text-center text-[36px] leading-tight font-bold tracking-[-0.8px] text-white max-[600px]:text-[28px]">
         Contrato
       </h2>
