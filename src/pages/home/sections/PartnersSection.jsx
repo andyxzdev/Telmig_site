@@ -34,7 +34,7 @@ function PartnersSection() {
   }
 
   return (
-    <section className="relative isolate bg-white pt-[112px]" aria-label="Ofertas e soluções Telmig">
+    <section className="relative isolate bg-white p-4" aria-label="Ofertas e soluções Telmig">
       <SectionBackground image={partnerSurfaceBackground} light />
       <div
         className="relative isolate overflow-hidden bg-background"

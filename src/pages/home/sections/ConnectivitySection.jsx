@@ -7,7 +7,7 @@ function ConnectivitySection() {
 
   return (
     <Motion.section
-      className="bg-background px-6 pt-[112px] pb-20"
+      className="bg-background p-4"
       aria-label="Conectividade Telmig"
       initial={{ opacity: 0, y: reducedMotion ? 0 : 32 }}
       whileInView={{ opacity: 1, y: 0 }}

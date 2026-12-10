@@ -5,7 +5,7 @@ import BlogCard from '../components/BlogCard.jsx'
 
 function BlogSection() {
   return (
-    <section id="blog" className="relative isolate bg-background px-6 pt-[112px] pb-20" aria-labelledby="blog-title">
+    <section id="blog" className="relative isolate bg-background p-4" aria-labelledby="blog-title">
       <SectionBackground image={blogBackground} />
       <h2 id="blog-title" className="text-center text-[36px] leading-tight font-bold tracking-[-0.8px] text-white max-[600px]:text-[28px]">
         Conecte-se ao <span className="text-title">nosso blog</span>

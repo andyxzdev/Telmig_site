@@ -42,7 +42,7 @@ function AppsSection() {
   const reducedMotion = useReducedMotion()
 
   return (
-    <section id="aplicativo" className="relative isolate bg-white px-6 pt-[112px] pb-20" aria-labelledby="apps-title">
+    <section id="aplicativo" className="relative isolate bg-white p-4" aria-labelledby="apps-title">
       <SectionBackground image={appsBackground} light />
       <h2 id="apps-title" className="mx-auto max-w-[880px] text-center text-[36px] leading-[1.2] font-bold tracking-[-0.8px] text-content-dark max-[600px]:text-[28px]">
         Internet rápida com os melhores<br className="max-[600px]:hidden" />{' '}

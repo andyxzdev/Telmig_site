@@ -42,7 +42,7 @@ function ReviewsSection() {
   const reducedMotion = useReducedMotion()
 
   return (
-    <section className="relative isolate bg-background px-6 pt-[112px] pb-20" aria-labelledby="reviews-title">
+    <section className="relative isolate bg-background p-4" aria-labelledby="reviews-title">
       <SectionBackground image={reviewsBackground} />
       <h2 id="reviews-title" className="text-center text-[36px] leading-tight font-bold tracking-[-0.8px] text-white max-[600px]:text-[28px]">
         O que nossos <span className="text-title">clientes</span> dizem

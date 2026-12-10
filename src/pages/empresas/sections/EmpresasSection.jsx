@@ -4,8 +4,8 @@ import businessBanner from '../../../assets/banners/banner-pagina-empresas.jpg'
 import providersImage from '../../../assets/banners/hologram-projector-screen-with-cloud-system-technology.webp'
 import internetBackground from '../../../assets/banners/medium-shot-smiley-woman-with-laptop.webp'
 import networkBackground from '../../../assets/banners/mesh-home-network.svg'
-import protectionBackground from '../../../assets/banners/image 34.webp'
-import telephonyBackground from '../../../assets/banners/woman-with-phone-surfing-social-media.webp'
+import protectionBackground from '../../../assets/banners/globe 1.webp'
+import telephonyBackground from '../../../assets/images/close-up-employee-server-hub-coordinating-technicians-using-mic.webp'
 import providersBackground from '../../../assets/banners/hologram-projector-screen-with-cloud-system-technology.webp'
 import solutionsBackground from '../../../assets/banners/business-people-using-internet.webp'
 import proposalBackground from '../../../assets/banners/banner-elite-C9jALuP7.jpg'
@@ -142,9 +142,9 @@ function EmpresasSection() {
         </div>
       </section>
 
-      <section id="solucoes" aria-labelledby="solutions-title" className="relative isolate scroll-mt-8 py-20 md:py-28">
+      <section id="solucoes" aria-labelledby="solutions-title" className="relative isolate scroll-mt-8">
         <SectionBackground image={solutionsBackground} />
-        <div className="mx-auto max-w-[1360px] px-6 md:px-10">
+        <div className="mx-auto max-w-[1360px] px-6 py-4 md:px-10">
           <div className="mx-auto mb-12 max-w-[720px]">
             <p className="mb-3 text-center text-sm font-bold uppercase tracking-[0.18em] text-title">Telmig para empresas</p>
             <h2 id="solutions-title" className="m-0 text-center text-[clamp(32px,4vw,48px)] leading-tight text-white">Soluções para sua empresa</h2>
@@ -161,7 +161,7 @@ function EmpresasSection() {
                   key={id}
                   id={id}
                   aria-labelledby={`${id}-title`}
-                  className={`relative isolate scroll-mt-8 py-12 md:py-16 ${lightSection ? 'border-0 bg-white text-[#111827]' : 'border-b border-white/10 bg-background text-white'} ${index === solutionGroups.length - 1 ? 'border-0' : ''}`}
+                  className={`relative isolate w-full scroll-mt-8 p-4 ${lightSection ? 'border-0 bg-white text-[#111827]' : 'border-b border-white/10 bg-background text-white'} ${index === solutionGroups.length - 1 ? 'border-0' : ''}`}
                 >
                   <SectionBackground image={background} light={lightSection} />
                   <div className={`mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-10 px-6 md:gap-16 md:px-10 ${imageOnRight ? 'md:grid-cols-[1.2fr_0.9fr]' : 'md:grid-cols-[0.9fr_1.2fr]'}`}>
@@ -190,7 +190,7 @@ function EmpresasSection() {
         </div>
       </section>
 
-      <section aria-labelledby="proposal-title" className="relative isolate border-y border-white/10 bg-[#0c1319] px-6 py-16 md:px-10 md:py-20">
+      <section aria-labelledby="proposal-title" className="relative isolate border-y border-white/10 bg-[#0c1319] p-4">
         <SectionBackground image={proposalBackground} fullBleed />
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-7 md:flex-row md:items-center">
           <div>

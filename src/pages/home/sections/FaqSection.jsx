@@ -35,7 +35,7 @@ function FaqSection() {
   const reducedMotion = useReducedMotion()
 
   return (
-    <section className="relative isolate bg-background px-6 pt-[112px] pb-20" aria-labelledby="faq-title">
+    <section className="relative isolate bg-background p-4" aria-labelledby="faq-title">
       <SectionBackground image={faqBackground} />
       <div className="mx-auto grid max-w-[1040px] grid-cols-[0.85fr_1.15fr] items-start gap-14 max-[800px]:grid-cols-1 max-[800px]:gap-10">
         <Motion.img

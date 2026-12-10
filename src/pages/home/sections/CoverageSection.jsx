@@ -15,7 +15,7 @@ function CoverageSection() {
   const rotate = useTransform(scrollYProgress, [0, 1], [-175, 135])
 
   return (
-    <section ref={sectionRef} id="cobertura" className="relative isolate bg-background px-6 pt-[112px] pb-24" aria-labelledby="coverage-title">
+    <section ref={sectionRef} id="cobertura" className="relative isolate bg-background p-4" aria-labelledby="coverage-title">
       <SectionBackground image={coverageBackground} />
       <div className="mx-auto grid max-w-[900px] grid-cols-2 items-center gap-20 max-[700px]:grid-cols-1 max-[700px]:gap-10">
         <Motion.div

@@ -6,7 +6,7 @@ const mapQuery = encodeURIComponent('Rua Setecentos e Quarenta e Um, 155, Jardim
 
 function LocationSection() {
   return (
-    <section id="localizacao" className="bg-background px-6 pt-[112px] pb-20" aria-labelledby="location-title">
+    <section id="localizacao" className="bg-background p-4" aria-labelledby="location-title">
       <h2 id="location-title" className="text-center text-[36px] leading-tight font-bold tracking-[-0.8px] text-white max-[600px]:text-[28px]">
         Onde <span className="text-title">estamos</span>
       </h2>
