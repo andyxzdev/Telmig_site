@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Button from './Button.jsx'
 import logo from '../assets/logo.webp'
-import { companyLinks } from '../data/companyLinks.js'
+import { companyLinks, whatsappLink } from '../data/companyLinks.js'
 
 const links = [
   ['Planos', '#planos'],
@@ -52,7 +52,7 @@ function Header() {
         </div>
         <div className="flex items-center gap-2.5 max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:gap-5">
           <Button className="max-[1150px]:min-w-auto max-[1150px]:text-sm" variant="outline" href={companyLinks.subscriberPortal} target="_blank" rel="noopener noreferrer">Central do assinante</Button>
-          <Button className="max-[1150px]:min-w-auto max-[1150px]:text-sm" href={companyLinks.whatsapp} target="_blank" rel="noopener noreferrer">Contratar Internet</Button>
+          <Button className="max-[1150px]:min-w-auto max-[1150px]:text-sm" href={whatsappLink('Olá! Vim pelo site e gostaria de conhecer os planos de internet residencial da Telmig.')} target="_blank" rel="noopener noreferrer">Contratar Internet</Button>
         </div>
       </nav>
     </header>

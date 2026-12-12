@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import heroBackground from "../../../assets/videos/videoHero.mp4";
 import logoT from "../../../assets/t teste.png";
 import Button from "../../../components/Button.jsx";
-import { companyLinks } from "../../../data/companyLinks.js";
+import { whatsappLink } from "../../../data/companyLinks.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -144,7 +144,7 @@ function HomeSection() {
           </Button>
           <Button
             className="max-[600px]:min-h-[42px] max-[600px]:w-full max-[600px]:max-w-[280px]"
-            href={companyLinks.whatsapp}
+            href={whatsappLink("Olá! Vim pelo site e gostaria de contratar internet residencial da Telmig.")}
             target="_blank"
             rel="noopener noreferrer"
           >

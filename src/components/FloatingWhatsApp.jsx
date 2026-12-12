@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { FaWhatsapp } from 'react-icons/fa'
+import { whatsappLink } from '../data/companyLinks.js'
 
 function FloatingWhatsApp() {
   const [bottom, setBottom] = useState(24)
@@ -21,7 +22,7 @@ function FloatingWhatsApp() {
 
   return (
     <a
-      href="https://wa.me/553130987420"
+      href={whatsappLink('Olá! Vim pelo site Telmig e gostaria de atendimento pelo WhatsApp.')}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Fale com a Telmig pelo WhatsApp (abre em nova aba)"

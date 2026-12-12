@@ -3,13 +3,13 @@ import { motion as Motion, useReducedMotion } from 'framer-motion'
 import contractBackground from '../../../assets/images/close-up-employee-server-hub-coordinating-technicians-using-mic.webp'
 import SectionBackground from '../../../components/SectionBackground.jsx'
 import Button from '../../../components/Button.jsx'
-import { companyLinks } from '../../../data/companyLinks.js'
+import { companyLinks, whatsappLink } from '../../../data/companyLinks.js'
 
 const accessOptions = [
   { label: 'App Android', href: companyLinks.androidApp },
   { label: 'App iPhone', href: companyLinks.iosApp },
   { label: 'Central do Assinante', href: companyLinks.subscriberPortal },
-  { label: 'Falar com Atendimento', href: companyLinks.whatsapp },
+  { label: 'Falar com Atendimento', href: whatsappLink('Olá! Preciso de ajuda com meu contrato ou atendimento Telmig.') },
 ]
 
 function ContractSection() {

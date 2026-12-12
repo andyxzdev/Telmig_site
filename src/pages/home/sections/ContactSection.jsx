@@ -4,9 +4,10 @@ import contactBackground from '../../../assets/banners/woman-with-phone-surfing-
 import SectionBackground from '../../../components/SectionBackground.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import contactImage from '../../../assets/images/close-up-employee-server-hub-coordinating-technicians-using-mic.webp'
+import { whatsappLink } from '../../../data/companyLinks.js'
 
 const channels = [
-  { text: '(31) 3098-7420', href: 'https://wa.me/553130987420', icon: FaWhatsapp, label: 'Conversar pelo WhatsApp' },
+  { text: '(31) 3098-7420', href: whatsappLink('Olá! Gostaria de falar com a equipe Telmig pelo WhatsApp.'), icon: FaWhatsapp, label: 'Conversar pelo WhatsApp' },
   { text: '(31) 3098-7420', href: 'tel:+553130987420', icon: Phone, label: 'Ligar para a Telmig' },
   { text: 'contato@telmig.com.br', href: 'mailto:contato@telmig.com.br', icon: Mail, label: 'Enviar e-mail para a Telmig' },
 ]

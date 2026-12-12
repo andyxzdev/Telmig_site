@@ -2,7 +2,7 @@ import { Mail, MapPin, Phone } from 'lucide-react'
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import logo from '../assets/logo.webp'
-import { companyLinks } from '../data/companyLinks.js'
+import { companyLinks, whatsappLink } from '../data/companyLinks.js'
 
 const navigation = [
   ['Início', '/'],
@@ -22,7 +22,7 @@ const legalLinks = [
 const socialLinks = [
   { label: 'Instagram', icon: FaInstagram, href: companyLinks.instagram },
   { label: 'Facebook', icon: FaFacebookF, href: companyLinks.facebook },
-  { label: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/553130987420' },
+  { label: 'WhatsApp', icon: FaWhatsapp, href: whatsappLink('Olá! Vim pelo site e gostaria de falar com a Telmig pelo WhatsApp.') },
 ]
 
 const focusClasses = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-title'
@@ -60,7 +60,7 @@ function Footer() {
             <ul className="mt-5 grid gap-3">
               {navigation.map(([label, href]) => (
                 <li key={href}>
-                  {href.startsWith('/#') ? <a className={linkClasses} href={href}>{label}</a> : <Link className={linkClasses} to={href}>{label}</Link>}
+                  {href.startsWith('/#') ? <a className={linkClasses} href={href}>{label}</a> : <Link className={linkClasses} to={href} onClick={href === '/empresas' ? () => window.scrollTo(0, 0) : undefined}>{label}</Link>}
                 </li>
               ))}
             </ul>
@@ -73,7 +73,7 @@ function Footer() {
                 <MapPin className="mt-0.5 size-5 shrink-0 text-title" aria-hidden="true" />
                 <span>Rua Setecentos e Quarenta e Um, nº 155, Bairro Jardim Vitória, CEP: 31970-636, Belo Horizonte - MG</span>
               </p>
-              <a href="https://wa.me/553130987420" className={`inline-flex items-center gap-3 ${linkClasses}`}>
+              <a href={whatsappLink('Olá! Gostaria de falar com o atendimento Telmig pelo WhatsApp.')} className={`inline-flex items-center gap-3 ${linkClasses}`}>
                 <FaWhatsapp className="size-5 shrink-0 text-title" aria-hidden="true" />
                 <span>(31) 3098-7420 <span className="sr-only">WhatsApp</span></span>
               </a>

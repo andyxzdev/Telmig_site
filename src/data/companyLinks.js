@@ -7,3 +7,5 @@ export const companyLinks = {
   instagram: 'https://www.instagram.com/soutelmig/',
   facebook: 'https://www.facebook.com/telmigtelecom/',
 }
+
+export const whatsappLink = (message) => `${companyLinks.whatsapp}?text=${encodeURIComponent(message)}`

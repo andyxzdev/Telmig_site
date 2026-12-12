@@ -5,7 +5,7 @@ function PartnerBanner({ banner }) {
   const isExternal = banner.href?.startsWith('https://')
 
   return (
-    <div className="relative isolate flex aspect-[1920/680] min-h-[300px] items-center overflow-hidden bg-background max-[700px]:aspect-auto max-[700px]:min-h-[360px]">
+    <div className="relative isolate flex min-h-[min(85svh,900px)] w-full items-center overflow-hidden bg-background max-[700px]:min-h-[360px]">
       <img
         src={banner.image}
         alt=""
